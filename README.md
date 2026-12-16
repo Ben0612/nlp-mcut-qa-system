@@ -60,3 +60,80 @@
   | D 依條文+標題 | 0.71 | 0.88 |
 - [x] **自己出題**：2 題，看 A、B、D 的排名
 - [x] (選做) 改一個設定再比較一次
+
+### Week 14: RAG Pipeline
+- [x] **檢索 R**：retrieve，用第 12 週的索引（策略 D）取前 5 名
+- [x] **組合提示 A**：build_prompt，只送中文 embed_text
+- [x] **生成 G**：Groq openai/gpt-oss-120b，引用條號、找不到就說找不到
+- [x] **11 題測試**：答對 5 / 8，校規沒有時說找不到 3 / 3
+- [x] **自己出 3 題並親自查證**
+- [x] （自學，12/27 前）Streamlit 網頁介面 app/app.py
+
+## Streamlit 校規智慧問答系統
+
+### 系統介紹
+
+本系統採用檢索增強生成（RAG）技術，結合向量檢索與大型語言模型，根據明志科技大學相關校規回答使用者的問題，並提供引用條文供使用者查證。
+
+### 系統功能
+
+- 自訂網頁標題及開發者資訊
+- 提供三個常見問題快捷按鈕
+- 動態調整檢索條文數量（TOP_K：1～10）
+- 保留歷史問答紀錄及清除功能
+- 顯示累積提問次數
+- 展開查看檢索到的原始條文
+- 提供 👍／👎 回饋機制，並將結果儲存至 JSON 檔案
+
+### 執行方式
+
+#### 1. 建立虛擬環境
+
+```powershell
+python -m venv .venv
+```
+
+#### 2. 啟動虛擬環境（Windows PowerShell）
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+#### 3. 安裝所需套件
+
+```powershell
+pip install -r requirements.txt
+```
+
+#### 4. 設定 API Key
+
+在專案根目錄建立 `.env` 檔案，並填入自己的 Groq API Key。
+
+```env
+GROQ_API_KEY=your_api_key
+```
+
+#### 5. 確認資料與模型
+
+執行前請確認已完成第 12 週的資料處理與向量模型準備，並具備以下資料夾：
+
+- `data/processed_v2/`：處理完成的校規條文
+- `models/bge-small-zh-v1.5/`：文字向量模型
+
+#### 6. 啟動 Streamlit 網頁
+
+在專案根目錄執行以下指令：
+
+```powershell
+streamlit run app/app.py
+```
+
+啟動後瀏覽器會自動開啟網頁，預設網址為：
+
+http://localhost:8501
+
+若要停止執行，請在終端機按下 Ctrl + C。
+
+### 系統執行畫面
+
+![校規智慧問答系統](app/screenshot.png)

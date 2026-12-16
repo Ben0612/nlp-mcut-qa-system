@@ -55,3 +55,6 @@ data/embeddings/
 # Week 12
 data/processed_v2/
 data/processed_v2_800/
+
+# Week 14：使用者問答回饋紀錄
+data/feedback.json
