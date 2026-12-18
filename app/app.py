@@ -174,12 +174,10 @@ with st.sidebar:
     st.markdown("### 👨‍💻 開發者資訊")
 
     student_name = os.getenv("STUDENT_NAME", "未提供")
-    student_id = os.getenv("STUDENT_ID", "")
-
-    masked_id = student_id[:4] + "*****" if student_id else "未提供"
+    student_id = os.getenv("STUDENT_ID", "未提供")
 
     st.write(f"姓名：{student_name}")
-    st.write(f"學號：{masked_id}")
+    st.write(f"學號：{student_id}")
     st.divider()
     st.markdown("### 🤖 系統資訊")
     st.write(f"語言模型：`{MODEL}`")
